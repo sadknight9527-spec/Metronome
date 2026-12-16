@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 8-bit 像素爱心（7×6 网格，单色红） -->
+    <path
+        android:fillColor="#FFFF3B4E"
+        android:pathData="M41,39h10v5h-10z M56,39h10v5h-10z M36,44h35v10h-35z M41,54h25v5h-25z M46,59h15v5h-15z M51,64h5v5h-5z" />
+    <!-- 心电折线（绿色，从爱心中间横穿） -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M23,54 L43,54 L50,41 L56,67 L62,54 L85,54"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FF3DDC97"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="bevel" />
+</vector>

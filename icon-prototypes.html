@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>节拍器 App 图标原型</title>
+<style>
+  :root {
+    --bg: #08090c;
+    --panel: #12141a;
+    --border: #232833;
+    --text: #f3f4f6;
+    --sub: #8a909b;
+    --accent: #3ddc97;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(61, 220, 151, 0.12), transparent 65%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 48px 28px 64px;
+  }
+  header {
+    max-width: 1120px;
+    margin: 0 auto 32px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+  .subtitle {
+    color: var(--sub);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .subtitle b { color: var(--accent); font-weight: 600; }
+  .grid {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: linear-gradient(180deg, #151821 0%, #0f1117 100%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover {
+    border-color: rgba(61, 220, 151, 0.45);
+    transform: translateY(-2px);
+  }
+  .hero {
+    width: 176px;
+    height: 176px;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow:
+      0 22px 50px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  }
+  .hero svg { display: block; width: 100%; height: 100%; }
+  .sizes {
+    margin-top: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 18px;
+  }
+  .size-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--sub);
+    font-size: 11px;
+  }
+  .s64, .s44 {
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+  .s64 { width: 64px; height: 64px; border-radius: 15px; }
+  .s44 { width: 44px; height: 44px; border-radius: 10px; }
+  .s64 svg, .s44 svg { display: block; width: 100%; height: 100%; }
+  .name {
+    margin-top: 22px;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: 0.3px;
+  }
+  .desc {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--sub);
+    text-align: center;
+    min-height: 44px;
+  }
+  .tag {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(61, 220, 151, 0.1);
+    border: 1px solid rgba(61, 220, 151, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  footer {
+    max-width: 1120px;
+    margin: 32px auto 0;
+    color: #636a77;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>节拍器 App 图标原型</h1>
+  <div class="subtitle">
+    四款方案均延续 App 的 <b>深色 + 薄荷绿（#3DDC97）</b> 配色。原型按圆角矩形展示；
+    实际 Android 自适应图标会由桌面按圆角方形裁切（主流国产桌面默认即为圆角）。
+    选定方案后再写入工程。
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- 方案 A：经典节拍器 -->
+  <div class="card">
+    <div class="hero">
+      <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="a-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1A1E26"/>
+            <stop offset="1" stop-color="#0B0C0F"/>
+          </linearGradient>
+          <radialGradient id="a-glow" cx="50%" cy="54%" r="46%">
+            <stop offset="0" stop-color="#3DDC97" stop-opacity="0.30"/>
+            <stop offset="0.55" stop-color="#3DDC97" stop-opacity="0.10"/>
+            <stop offset="1" stop-color="#3DDC97" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="a-body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset="1" stop-color="#DCE2EA"/>
+          </linearGradient>
+        </defs>
+        <rect width="108" height="108" fill="url(#a-bg)"/>
+        <rect width="108" height="108" fill="url(#a-glow)"/>
+        <path d="M49,34 L59,34 Q64,34 65.3,38.8 L74.7,73.2 Q76,78 71,78 L37,78 Q32,78 33.3,73.2 L42.7,38.8 Q44,34 49,34 Z" fill="url(#a-body)"/>
+        <path d="M52.5,44 L55.5,44 Q58,44 58.9,46.7 L66.1,67.3 Q67,70 64,70 L44,70 Q41,70 41.9,67.3 L49.1,46.7 Q50,44 52.5,44 Z" fill="#111419"/>
+        <path d="M54,68 L59.8,45.2" stroke="#3DDC97" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle cx="56.9" cy="56.9" r="3.9" fill="#3DDC97"/>
+        <circle cx="55.8" cy="55.7" r="1.1" fill="#FFFFFF" fill-opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="sizes">
+      <div class="size-item"><div class="s64"></div>64</div>
+      <div class="size-item"><div class="s44"></div>44</div>
+    </div>
+    <div class="name">A · 经典节拍器</div>
+    <div class="desc">白色圆角机身 + 深色窗口 + 薄荷绿摆锤，一眼认出是节拍器，最有辨识度。</div>
+    <div class="tag">最稳妥 · 推荐</div>
+  </div>
+
+  <!-- 方案 B：脉冲圆盘 -->
+  <div class="card">
+    <div class="hero">
+      <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="b-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#181C24"/>
+            <stop offset="1" stop-color="#0A0B0E"/>
+          </linearGradient>
+          <radialGradient id="b-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#3DDC97" stop-opacity="0.28"/>
+            <stop offset="1" stop-color="#3DDC97" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="b-ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#63F0B4"/>
+            <stop offset="1" stop-color="#22B47B"/>
+          </linearGradient>
+        </defs>
+        <rect width="108" height="108" fill="url(#b-bg)"/>
+        <rect width="108" height="108" fill="url(#b-glow)"/>
+        <circle cx="54" cy="54" r="25" fill="#0F1217" stroke="url(#b-ring)" stroke-width="5"/>
+        <path d="M54,69 L59.4,42" stroke="#F3F4F6" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+        <circle cx="57.4" cy="55.4" r="4.6" fill="#3DDC97"/>
+        <circle cx="54" cy="69" r="2.6" fill="#F3F4F6"/>
+      </svg>
+    </div>
+    <div class="sizes">
+      <div class="size-item"><div class="s64"></div>64</div>
+      <div class="size-item"><div class="s44"></div>44</div>
+    </div>
+    <div class="name">B · 脉冲圆盘</div>
+    <div class="desc">绿色光环 + 白色指针 + 绿色配重，直接对应 App 中央的 BPM 圆盘，现代极简。</div>
+    <div class="tag">和界面最统一</div>
+  </div>
+
+  <!-- 方案 C：绿底极简 -->
+  <div class="card">
+    <div class="hero">
+      <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="c-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#52E7AA"/>
+            <stop offset="1" stop-color="#22B47B"/>
+          </linearGradient>
+          <linearGradient id="c-body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#161A20"/>
+            <stop offset="1" stop-color="#0A0C0F"/>
+          </linearGradient>
+        </defs>
+        <rect width="108" height="108" fill="url(#c-bg)"/>
+        <ellipse cx="54" cy="60" rx="40" ry="36" fill="#FFFFFF" fill-opacity="0.10"/>
+        <path d="M49,34 L59,34 Q64,34 65.3,38.8 L74.7,73.2 Q76,78 71,78 L37,78 Q32,78 33.3,73.2 L42.7,38.8 Q44,34 49,34 Z" fill="url(#c-body)"/>
+        <path d="M52.5,44 L55.5,44 Q58,44 58.9,46.7 L66.1,67.3 Q67,70 64,70 L44,70 Q41,70 41.9,67.3 L49.1,46.7 Q50,44 52.5,44 Z" fill="#0F2A20"/>
+        <path d="M54,68 L59.8,45.2" stroke="#F3F4F6" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle cx="56.9" cy="56.9" r="3.9" fill="#3DDC97"/>
+      </svg>
+    </div>
+    <div class="sizes">
+      <div class="size-item"><div class="s64"></div>64</div>
+      <div class="size-item"><div class="s44"></div>44</div>
+    </div>
+    <div class="name">C · 绿底极简</div>
+    <div class="desc">薄荷绿渐变底 + 深色节拍器，桌面存在感最强，浅色/深色壁纸都醒目。</div>
+    <div class="tag">最显眼</div>
+  </div>
+
+  <!-- 方案 D：律动表盘 -->
+  <div class="card">
+    <div class="hero">
+      <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="d-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#181C24"/>
+            <stop offset="1" stop-color="#090A0D"/>
+          </linearGradient>
+          <radialGradient id="d-glow" cx="50%" cy="55%" r="48%">
+            <stop offset="0" stop-color="#3DDC97" stop-opacity="0.24"/>
+            <stop offset="1" stop-color="#3DDC97" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="d-arc" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#22B47B"/>
+            <stop offset="0.55" stop-color="#3DDC97"/>
+            <stop offset="1" stop-color="#8CFFD0"/>
+          </linearGradient>
+        </defs>
+        <rect width="108" height="108" fill="url(#d-bg)"/>
+        <rect width="108" height="108" fill="url(#d-glow)"/>
+        <path d="M30,65 A26,26 0 0 1 78,65" fill="none" stroke="url(#d-arc)" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M54,65 L61.5,41" stroke="#F3F4F6" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        <circle cx="59.4" cy="48" r="4.4" fill="#3DDC97"/>
+        <circle cx="54" cy="65" r="4.2" fill="#F3F4F6"/>
+        <circle cx="54" cy="65" r="1.8" fill="#0B0C0F"/>
+        <circle cx="36" cy="52" r="1.6" fill="#8A909B"/>
+        <circle cx="72" cy="52" r="1.6" fill="#8A909B"/>
+      </svg>
+    </div>
+    <div class="sizes">
+      <div class="size-item"><div class="s64"></div>64</div>
+      <div class="size-item"><div class="s44"></div>44</div>
+    </div>
+    <div class="name">D · 律动表盘</div>
+    <div class="desc">半圆律动弧线 + 倾斜摆针，抽象轻量，更像计时/节奏类工具。</div>
+    <div class="tag">最抽象</div>
+  </div>
+
+</div>
+
+<footer>
+  可选：A 经典稳妥，B 最贴合现有 UI，C 最抓眼球，D 最抽象。<br/>
+  告诉我选哪个（或想混搭的元素，比如 B 的配色 + A 的造型），我再写入 App 并出透明/圆角全套资源。
+</footer>
+
+<script>
+  // 将每个方案的大图克隆到 64 / 44 小尺寸预览中
+  document.querySelectorAll('.card').forEach(function (card) {
+    var heroSvg = card.querySelector('.hero svg');
+    card.querySelectorAll('.s64, .s44').forEach(function (box) {
+      var clone = heroSvg.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      box.appendChild(clone);
+    });
+  });
+</script>
+</body>
+</html>
